@@ -125,7 +125,7 @@ describe('FarazSmsService.sendSimple', () => {
     const svc = await createService({ fetch: fn });
     const res = await svc.sendSimple({ text: 'hello', recipients: ['09120000000', '09120000002'] });
     expect(calls).toHaveLength(1);
-    expect(calls[0].url).toBe('https://api.iranpayamak.com/ws/v1/sms/simple');
+    expect(calls[0].url).toBe('https://api.farazsms.com/ws/v1/sms/simple');
     expect(calls[0].init.method).toBe('POST');
     expect(calls[0].init.headers['Api-Key']).toBe('test-key');
     expect(calls[0].init.headers['Content-Type']).toBe('application/json');
@@ -180,7 +180,7 @@ describe('FarazSmsService.sendPattern', () => {
     const { fn, calls } = mockFetch();
     const svc = await createService({ fetch: fn, numberFormat: 'persian' });
     await svc.sendPattern({ code: 'SJ3FgPrE0C', recipient: '09120000000', attributes: { var1: 1, var2: 'b' } });
-    expect(calls[0].url).toBe('https://api.iranpayamak.com/ws/v1/sms/pattern');
+    expect(calls[0].url).toBe('https://api.farazsms.com/ws/v1/sms/pattern');
     expect(JSON.parse(calls[0].init.body)).toEqual({
       code: 'SJ3FgPrE0C',
       recipient: '09120000000',
@@ -218,7 +218,7 @@ describe('FarazSmsService.getBalance / getLines', () => {
     });
     const svc = await createService({ fetch: fn });
     const res = await svc.getBalance();
-    expect(calls[0].url).toBe('https://api.iranpayamak.com/ws/v1/account/balance');
+    expect(calls[0].url).toBe('https://api.farazsms.com/ws/v1/account/balance');
     expect(calls[0].init.method).toBe('GET');
     expect(calls[0].init.body).toBeUndefined();
     expect(calls[0].init.headers['Content-Type']).toBeUndefined();
@@ -230,8 +230,8 @@ describe('FarazSmsService.getBalance / getLines', () => {
     const svc = await createService({ fetch: fn });
     await svc.getLines();
     await svc.getLines({ search: '021 000', isDedicated: true });
-    expect(calls[0].url).toBe('https://api.iranpayamak.com/ws/v1/lines/accessible');
-    expect(calls[1].url).toBe('https://api.iranpayamak.com/ws/v1/lines/accessible?search=021+000&is_dedicated=1');
+    expect(calls[0].url).toBe('https://api.farazsms.com/ws/v1/lines/accessible');
+    expect(calls[1].url).toBe('https://api.farazsms.com/ws/v1/lines/accessible?search=021+000&is_dedicated=1');
   });
 
   it('respects a custom baseUrl', async () => {
@@ -289,6 +289,6 @@ describe('built package', () => {
     // eslint-disable-next-line @typescript-eslint/no-var-requires
     const pkg = require('../dist');
     expect(typeof pkg.FarazSmsModule.forRoot).toBe('function');
-    expect(pkg.FARAZSMS_DEFAULT_BASE_URL).toBe('https://api.iranpayamak.com');
+    expect(pkg.FARAZSMS_DEFAULT_BASE_URL).toBe('https://api.farazsms.com');
   });
 });

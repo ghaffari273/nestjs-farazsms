@@ -7,7 +7,7 @@ Official **NestJS** module for the [Faraz SMS](https://farazsms.com) web service
 - TypeScript types, typed errors, request timeout, optional `Idempotency-Key`
 - No HTTP dependency — uses the built-in `fetch` (Node.js 18+)
 
-The module talks to the official Faraz SMS REST API at `https://api.iranpayamak.com`
+The module talks to the official Faraz SMS REST API at `https://api.farazsms.com`
 using the `Api-Key: <YOUR_API_KEY>` header and JSON bodies.
 
 ## Installation
@@ -107,7 +107,7 @@ FarazSmsModule.forRootAsync({ useClass: FarazSmsConfig });
 | `apiKey` | `string` | — | **Required.** API key sent as the `Api-Key` header. |
 | `lineNumber` | `string` | — | Default sender line when a call omits `lineNumber`. |
 | `numberFormat` | `'english' \| 'persian'` | `'english'` | Default digit format. |
-| `baseUrl` | `string` | `https://api.iranpayamak.com` | Override the API base URL. |
+| `baseUrl` | `string` | `https://api.farazsms.com` | Override the API base URL. |
 | `timeoutMs` | `number` | `30000` | Request timeout in milliseconds. |
 | `isGlobal` | `boolean` | `false` | Register the module globally. |
 | `fetch` | `FetchLike` | global `fetch` | Custom fetch implementation. |
