@@ -26,7 +26,7 @@ import type {
 /**
  * Injectable client for the official Faraz SMS REST API.
  *
- * Every request is sent to `https://api.iranpayamak.com` with the
+ * Every request is sent to `https://api.farazsms.com` with the
  * `Api-Key: <YOUR_API_KEY>` header and a JSON body.
  */
 @Injectable()

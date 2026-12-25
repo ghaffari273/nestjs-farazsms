@@ -1,5 +1,5 @@
 export const FARAZSMS_MODULE_OPTIONS = 'FARAZSMS_MODULE_OPTIONS';
-export const FARAZSMS_DEFAULT_BASE_URL = 'https://api.iranpayamak.com';
+export const FARAZSMS_DEFAULT_BASE_URL = 'https://api.farazsms.com';
 export const FARAZSMS_DEFAULT_TIMEOUT_MS = 30000;
 
 export const FARAZSMS_ENDPOINTS = {

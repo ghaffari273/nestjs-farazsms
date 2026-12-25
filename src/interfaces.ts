@@ -1,6 +1,6 @@
 /**
  * Faraz SMS web service types.
- * Base URL: https://api.iranpayamak.com — authentication via the `Api-Key` header.
+ * Base URL: https://api.farazsms.com — authentication via the `Api-Key` header.
  */
 
 /** Digit format used when rendering the message. */
@@ -30,7 +30,7 @@ export interface FarazSmsModuleOptions {
   lineNumber?: string;
   /** Default digit format. Defaults to `english`. */
   numberFormat?: NumberFormat;
-  /** Override the API base URL. Defaults to `https://api.iranpayamak.com`. */
+  /** Override the API base URL. Defaults to `https://api.farazsms.com`. */
   baseUrl?: string;
   /** Request timeout in milliseconds. Defaults to 30000. */
   timeoutMs?: number;
