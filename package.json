@@ -1,6 +1,6 @@
 {
   "name": "nestjs-farazsms",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Official NestJS module for the Faraz SMS web service (simple SMS, pattern/OTP SMS, balance, lines).",
   "keywords": [
     "nestjs",
